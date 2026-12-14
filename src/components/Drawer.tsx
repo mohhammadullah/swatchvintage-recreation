@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { SITE, findProduct, formatTk, type Product } from "../data";
+import { findProduct, formatTk, type Product } from "../data";
 import { ArrowRightIcon, BagIcon, CheckIcon, HeartIcon, TrashIcon, XIcon } from "./icons";
 
 export type DrawerTab = "cart" | "wishlist";
@@ -89,14 +89,14 @@ export default function Drawer({
                 <p className="drawer-empty-eyebrow">— VINTAGE SWATCH ARCHIVE —</p>
                 <h3>YOUR BAG IS EMPTY</h3>
                 <p>Explore over 1,500 authentic 80s &amp; 90s vintage Swatches, inspected and fitted with fresh batteries.</p>
-                <a className="drawer-empty-btn is-dark" href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer">
+                <a className="drawer-empty-btn is-dark" href={`/collections/used-swatch`}>
                   SHOP NEW ARRIVALS <span className="drawer-empty-arrow"><ArrowRightIcon width={13} height={13} /></span>
                 </a>
-                <a className="drawer-empty-btn" href={`${SITE}/pages/used-swatches`} target="_blank" rel="noreferrer">
+                <a className="drawer-empty-btn" href={`/collections/used-swatch`}>
                   PRE-LOVED COLLECTION <span className="drawer-empty-arrow"><ArrowRightIcon width={13} height={13} /></span>
                 </a>
-                <a className="drawer-empty-btn" href={`${SITE}/`} target="_blank" rel="noreferrer">
-                  SWATCH PAY CONTACTLESS <span className="drawer-empty-arrow"><ArrowRightIcon width={13} height={13} /></span>
+                <a className="drawer-empty-btn" href={`/collections/new`}>
+                  NEW IN BOX SWATCHES <span className="drawer-empty-arrow"><ArrowRightIcon width={13} height={13} /></span>
                 </a>
                 <ul className="drawer-perks">
                   <li><CheckIcon width={13} height={13} /> 100% Genuine Vintage Swiss Swatches</li>
@@ -111,7 +111,7 @@ export default function Drawer({
                     <li key={product.id} className="drawer-item">
                       <img src={product.img} alt="" />
                       <div className="drawer-item-info">
-                        <a href={product.href} target="_blank" rel="noreferrer">{product.title}</a>
+                        <a href={product.href}>{product.title}</a>
                         <span className="drawer-item-price">{product.priceLabel}</span>
                         <div className="drawer-qty">
                           <button type="button" aria-label="Decrease quantity" onClick={() => onSetQty(product.id, qty - 1)}>−</button>
@@ -127,7 +127,7 @@ export default function Drawer({
                 </ul>
                 <div className="drawer-foot">
                   <p className="drawer-subtotal"><span>Subtotal</span><strong>{formatTk(subtotal)}</strong></p>
-                  <a className="drawer-checkout" href={`${SITE}/cart`} target="_blank" rel="noreferrer">
+                  <a className="drawer-checkout" href={`/checkout`}>
                     Check out <ArrowRightIcon width={15} height={15} />
                   </a>
                   <p className="drawer-shipping">Shipping &amp; taxes calculated at checkout. Every watch tested with a new battery.</p>
@@ -140,7 +140,7 @@ export default function Drawer({
               <p className="drawer-empty-eyebrow">— VINTAGE SWATCH WISHLIST —</p>
               <h3>YOUR WISHLIST IS EMPTY</h3>
               <p>Browse our collection of vintage Swatches and click the heart icon on any watch to save it here.</p>
-              <a className="drawer-empty-btn is-dark" href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer">
+              <a className="drawer-empty-btn is-dark" href={`/collections/used-swatch`}>
                 SHOP NEW ARRIVALS <span className="drawer-empty-arrow"><ArrowRightIcon width={13} height={13} /></span>
               </a>
             </div>
@@ -150,7 +150,7 @@ export default function Drawer({
                 <li key={p.id} className="drawer-item">
                   <img src={p.img} alt="" />
                   <div className="drawer-item-info">
-                    <a href={p.href} target="_blank" rel="noreferrer">{p.title}</a>
+                    <a href={p.href}>{p.title}</a>
                     <span className="drawer-item-price">{p.priceLabel}</span>
                     <button type="button" className="drawer-add" onClick={() => onAddToCart(p.id)}>
                       Add to Bag

@@ -13,8 +13,8 @@ export default function Mood() {
             <a
               key={m.title}
               href={m.href}
-              target="_blank"
-              rel="noreferrer"
+              
+              
               className={`mood-card${m.wide ? " mood-card-wide" : ""}`}
               style={{ transform: `rotate(${m.rotate})` }}
               aria-label={`Explore the ${m.title} collection`}

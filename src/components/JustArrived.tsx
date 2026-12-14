@@ -1,4 +1,4 @@
-import { JUST_ARRIVED, SITE } from "../data";
+import { JUST_ARRIVED } from "../data";
 import ProductCard from "./ProductCard";
 
 interface JustArrivedProps {
@@ -31,7 +31,7 @@ export default function JustArrived({ wishlist, onToggleWish, onAddToCart }: Jus
           ))}
         </div>
         <div className="arrivals-action">
-          <a className="btn-red" href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer">
+          <a className="btn-red" href={`/collections/used-swatch`}>
             VIEW ALL NEW ARRIVALS
           </a>
         </div>

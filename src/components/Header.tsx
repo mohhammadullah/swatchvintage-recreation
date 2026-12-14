@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { LOGO_URL, SITE } from "../data";
+import { LOGO_URL } from "../data";
+import { NAVIGATE_EVENT } from "../router";
 import SearchBox from "./SearchBox";
 import {
   ArrowUpRightIcon,
@@ -23,20 +24,20 @@ interface HeaderProps {
 }
 
 const USED_LINKS = [
-  { label: "Classic", href: `${SITE}/collections/classic?view=used-swatch`, dot: "#E40101" },
-  { label: "Bold", href: `${SITE}/collections/bold?view=used-swatch`, dot: "#FFB000" },
-  { label: "Funky", href: `${SITE}/collections/funky?view=used-swatch`, dot: "#2B8FE0" },
-  { label: "Sporty", href: `${SITE}/collections/sporty?view=used-swatch`, dot: "#16C766" },
+  { label: "Classic", href: `/collections/classic`, dot: "#E40101" },
+  { label: "Bold", href: `/collections/bold`, dot: "#FFB000" },
+  { label: "Funky", href: `/collections/funky`, dot: "#2B8FE0" },
+  { label: "Sporty", href: `/collections/sporty`, dot: "#16C766" },
 ];
 
 const COLOR_LINKS = [
-  { label: "Black Colored Preloved Swatches", href: `${SITE}/collections/blackused?view=used-swatch`, dot: "#E40101" },
-  { label: "Blue Colored Preloved Swatches", href: `${SITE}/collections/blueused?view=used-swatch`, dot: "#FFB000" },
-  { label: "Green Colored Preloved Swatches", href: `${SITE}/collections/greenused?view=used-swatch`, dot: "#2B8FE0" },
-  { label: "Orange Colored Preloved Swatches", href: `${SITE}/collections/orangeused?view=used-swatch`, dot: "#16C766" },
-  { label: "Red Colored Preloved Swatches", href: `${SITE}/collections/redused?view=used-swatch`, dot: "#FF8A3D" },
-  { label: "White Colored Preloved Swatches", href: `${SITE}/collections/whiteused?view=used-swatch`, dot: "#A855F7" },
-  { label: "Yellow Colored Preloved Swatches", href: `${SITE}/collections/yellowused?view=used-swatch`, dot: "#E40101" },
+  { label: "Black Colored Preloved Swatches", href: `/collections/blackused`, dot: "#E40101" },
+  { label: "Blue Colored Preloved Swatches", href: `/collections/blueused`, dot: "#FFB000" },
+  { label: "Green Colored Preloved Swatches", href: `/collections/greenused`, dot: "#2B8FE0" },
+  { label: "Orange Colored Preloved Swatches", href: `/collections/orangeused`, dot: "#16C766" },
+  { label: "Red Colored Preloved Swatches", href: `/collections/redused`, dot: "#FF8A3D" },
+  { label: "White Colored Preloved Swatches", href: `/collections/whiteused`, dot: "#A855F7" },
+  { label: "Yellow Colored Preloved Swatches", href: `/collections/yellowused`, dot: "#E40101" },
 ];
 
 const YEAR_GROUPS: { title: string; years: number[] }[] = [
@@ -63,7 +64,7 @@ function MegaShell({ eyebrow, title, actionLabel, actionHref, children, wide }: 
             <p className="mega-eyebrow">{eyebrow}</p>
             <p className="mega-title">{title}</p>
           </div>
-          <a className="mega-action" href={actionHref} target="_blank" rel="noreferrer">
+          <a className="mega-action" href={actionHref}>
             {actionLabel} <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -89,6 +90,18 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
   }, []);
 
   useEffect(() => {
+    function closeOnNav(): void {
+      setMenuOpen(false);
+    }
+    window.addEventListener(NAVIGATE_EVENT, closeOnNav);
+    window.addEventListener("popstate", closeOnNav);
+    return () => {
+      window.removeEventListener(NAVIGATE_EVENT, closeOnNav);
+      window.removeEventListener("popstate", closeOnNav);
+    };
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -102,12 +115,12 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
       {/* ---------------- Desktop header ---------------- */}
       <header className="desktop-header">
         <div className="header-row container-wide">
-          <a className="brand" href={SITE} target="_blank" rel="noreferrer" aria-label="SwatchVintage home">
+          <a className="brand" href="/" aria-label="SwatchVintage home">
             <img src={LOGO_URL} alt="SwatchVintage" width={200} height={54} />
           </a>
           <SearchBox className="header-search" id="desktop-search" />
           <div className="header-icons" aria-label="Account, wishlist and cart">
-            <a href={`${SITE}/account`} target="_blank" rel="noreferrer" aria-label="Account" className="header-icon-btn">
+            <a href={`/account`} aria-label="Account" className="header-icon-btn">
               <UserIcon width={20} height={20} />
             </a>
             <button type="button" onClick={onOpenWishlist} aria-label={`Wishlist, ${wishlistCount} items`} className="header-icon-btn header-icon-heart">
@@ -127,14 +140,14 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
               <div className="shopby">
                 <span className="shopby-label">SHOP BY</span>
                 <div className="shopby-pills">
-                  <a className="shopby-pill" href={SITE} target="_blank" rel="noreferrer">
+                  <a className="shopby-pill" href="/collections/new">
                     <span className="shopby-pill-main">
                       New Swatch Watches <ArrowUpRightIcon width={13} height={13} />
                     </span>
                     <span className="shopby-pill-sub">Unworn Vintage Models</span>
                   </a>
                   <div className="nav-item shopby-item">
-                    <a className="shopby-pill shopby-pill-active" href={`${SITE}/pages/used-swatches`} aria-current="page">
+                    <a className="shopby-pill shopby-pill-active" href="/" aria-current="page">
                       <span className="shopby-pill-main">
                         Used Swatch watches <ChevronDownIcon width={13} height={13} />
                       </span>
@@ -144,12 +157,12 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                       eyebrow="EXPLORE COLLECTION"
                       title="Used Swatch"
                       actionLabel="View All Used Swatches"
-                      actionHref={`${SITE}/collections/used-swatch`}
+                      actionHref={`/collections/used-swatch`}
                     >
                       <ul className="mega-links mega-links-4">
                         {USED_LINKS.map((l) => (
                           <li key={l.label}>
-                            <a href={l.href} target="_blank" rel="noreferrer">
+                            <a href={l.href}>
                               <span className="mega-dot" style={{ background: l.dot }} /> {l.label}
                             </a>
                           </li>
@@ -164,19 +177,19 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
 
               <ul className="nav-list">
                 <li className="nav-item">
-                  <a className="nav-link" href={`${SITE}/collections/menused?view=used-swatch`} target="_blank" rel="noreferrer">
+                  <a className="nav-link" href={`/collections/menused`}>
                     Color <ChevronDownIcon width={13} height={13} />
                   </a>
                   <MegaShell
                     eyebrow="EXPLORE COLLECTION"
                     title="Color"
                     actionLabel="View all Color"
-                    actionHref={`${SITE}/collections/menused?view=used-swatch`}
+                    actionHref={`/collections/menused`}
                   >
                     <ul className="mega-links mega-links-cols">
                       {COLOR_LINKS.map((l) => (
                         <li key={l.label}>
-                          <a href={l.href} target="_blank" rel="noreferrer">
+                          <a href={l.href}>
                             <span className="mega-dot" style={{ background: l.dot }} /> {l.label}
                           </a>
                         </li>
@@ -185,14 +198,14 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                   </MegaShell>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link" href={`${SITE}/pages/swatch-by-the-year`} target="_blank" rel="noreferrer">
+                  <a className="nav-link" href={`/swatch-finder`}>
                     Swatch Finder <ChevronDownIcon width={13} height={13} />
                   </a>
                   <MegaShell
                     eyebrow="EXPLORE THE ARCHIVE"
                     title="Shop Vintage Swatch by Release Year"
                     actionLabel="Browse complete archive"
-                    actionHref={`${SITE}/pages/swatch-by-the-year`}
+                    actionHref={`/swatch-finder`}
                     wide
                   >
                     <div className="mega-years">
@@ -205,7 +218,7 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                           <ul>
                             {g.years.map((y) => (
                               <li key={y}>
-                                <a href={`${SITE}/pages/swatch-by-the-year?year=${y}`} target="_blank" rel="noreferrer">{y}</a>
+                                <a href={`/swatch-finder?year=${y}`}>{y}</a>
                               </li>
                             ))}
                           </ul>
@@ -218,15 +231,15 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                   </MegaShell>
                 </li>
                 <li>
-                  <a className="nav-link nav-link-red" href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer">
+                  <a className="nav-link nav-link-red" href={`/collections/used-swatch`}>
                     Browse Preloved
                   </a>
                 </li>
                 <li>
-                  <a className="nav-link" href={`${SITE}/blogs/news`} target="_blank" rel="noreferrer">Blogs</a>
+                  <a className="nav-link" href={`/blogs`}>Blogs</a>
                 </li>
                 <li>
-                  <a className="nav-link" href={`${SITE}/pages/contact`} target="_blank" rel="noreferrer">Contact</a>
+                  <a className="nav-link" href={`/contact`}>Contact</a>
                 </li>
               </ul>
             </div>
@@ -247,7 +260,7 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
           >
             {menuOpen ? <XIcon width={22} height={22} /> : <MenuIcon width={22} height={22} />}
           </button>
-          <a className="brand-mobile" href={SITE} target="_blank" rel="noreferrer" aria-label="SwatchVintage home">
+          <a className="brand-mobile" href="/" aria-label="SwatchVintage home">
             <img src={LOGO_URL} alt="SwatchVintage" width={150} height={41} />
           </a>
           <div className="mobile-header-icons">
@@ -283,7 +296,7 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                 </button>
                 {openSection === "color" &&
                   COLOR_LINKS.map((l) => (
-                    <a key={l.label} className="mm-sub" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+                    <a key={l.label} className="mm-sub" href={l.href}>{l.label}</a>
                   ))}
               </div>
               <div className="mm-group">
@@ -297,18 +310,18 @@ export default function Header({ cartCount, wishlistCount, onOpenCart, onOpenWis
                 </button>
                 {openSection === "finder" &&
                   YEAR_GROUPS.flatMap((g) => g.years).map((y) => (
-                    <a key={y} className="mm-sub" href={`${SITE}/pages/swatch-by-the-year?year=${y}`} target="_blank" rel="noreferrer">{y}</a>
+                    <a key={y} className="mm-sub" href={`/swatch-finder?year=${y}`}>{y}</a>
                   ))}
               </div>
-              <a className="mm-item" href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer">Browse Preloved</a>
-              <a className="mm-item" href={`${SITE}/blogs/news`} target="_blank" rel="noreferrer">Blogs</a>
-              <a className="mm-item" href={`${SITE}/pages/contact`} target="_blank" rel="noreferrer">Contact</a>
-              <a className="mm-item" href={SITE} target="_blank" rel="noreferrer">New Swatches</a>
+              <a className="mm-item" href={`/collections/used-swatch`}>Browse Preloved</a>
+              <a className="mm-item" href={`/blogs`}>Blogs</a>
+              <a className="mm-item" href={`/contact`}>Contact</a>
+              <a className="mm-item" href="/collections/new">New Swatches</a>
             </nav>
             <div className="mm-account">
               <p>My Account</p>
-              <a className="mm-login" href={`${SITE}/account`} target="_blank" rel="noreferrer">LOG IN</a>
-              <a className="mm-register" href={`${SITE}/account/register`} target="_blank" rel="noreferrer">REGISTER</a>
+              <a className="mm-login" href={`/account`}>LOG IN</a>
+              <a className="mm-register" href={`/account?mode=register`}>REGISTER</a>
             </div>
           </div>
         </div>
@@ -324,16 +337,12 @@ export function MobileTabBar({ cartCount, onOpenCart }: { cartCount: number; onO
   }
   return (
     <nav className="mobile-tabbar" aria-label="Mobile quick navigation">
-      <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Home">
+      <a href="/" aria-label="Home">
         <HomeIcon width={23} height={23} />
-      </button>
-      <button
-        type="button"
-        aria-label="Collections"
-        onClick={() => document.getElementById("find-your-mood")?.scrollIntoView({ behavior: "smooth" })}
-      >
+      </a>
+      <a href="/collections/used-swatch" aria-label="Collections">
         <GridIcon width={23} height={23} />
-      </button>
+      </a>
       <button type="button" onClick={onOpenCart} aria-label={`Cart, ${cartCount} items`}>
         <BagIcon width={23} height={23} />
         <span className="tabbar-badge">{cartCount}</span>

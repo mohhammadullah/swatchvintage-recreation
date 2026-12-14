@@ -20,6 +20,7 @@ export interface Product {
 
 export const LOGO_URL = `${CDN}Swatch-Vintage-logo-tagline.png?v=1742792561&width=500`;
 export const HERO_IMG = `${CDN}Screenshot_2026-07-09_at_4.12.21_PM.png?v=1783591966&width=2600`;
+/** Original store — used ONLY for genuine external links (e.g. Follow on shop). */
 export const SITE = "https://swatchvintage.nl";
 
 /* verified price overrides, keyed by product slug */
@@ -78,7 +79,7 @@ function buildProduct(raw: RawProduct, year?: number): Product {
     priceLabel,
     price: parsePrice(priceLabel),
     img: `${CDN}${imgFile}`,
-    href: `${SITE}/products/${slug}?view=used-swatches`,
+    href: `/product/${slug}`,
     year,
   };
 }
@@ -305,7 +306,7 @@ export const MOODS: Mood[] = [
     img: `${CDN}ChatGPT_Image_Jul_11_2026_12_47_45_PM.png?v=1783767684&width=900`,
     bg: "#FFB000",
     rotate: "-2.1deg",
-    href: `${SITE}/collections/classic?view=used-swatch`,
+    href: `/collections/classic`,
     wide: true,
   },
   {
@@ -314,7 +315,7 @@ export const MOODS: Mood[] = [
     img: `${CDN}WhatsApp_Image_2026-07-11_at_8.14.31_PM.jpg?v=1783919411&width=900`,
     bg: "#FF3B4F",
     rotate: "2.4deg",
-    href: `${SITE}/collections/bold?view=used-swatch`,
+    href: `/collections/bold`,
     wide: false,
   },
   {
@@ -323,7 +324,7 @@ export const MOODS: Mood[] = [
     img: `${CDN}content_6.png?v=1783761778&width=900`,
     bg: "#A855F7",
     rotate: "2deg",
-    href: `${SITE}/collections/funky?view=used-swatch`,
+    href: `/collections/funky`,
     wide: false,
   },
   {
@@ -332,7 +333,7 @@ export const MOODS: Mood[] = [
     img: `${CDN}content_7_ebc0930a-eb8c-43fe-b411-d9e547f7ef9c.png?v=1783762705&width=900`,
     bg: "#16C766",
     rotate: "-2.2deg",
-    href: `${SITE}/collections/sporty?view=used-swatch`,
+    href: `/collections/sporty`,
     wide: true,
   },
 ];
@@ -348,12 +349,12 @@ export interface ColorCard {
 }
 
 export const COLOR_CARDS: ColorCard[] = [
-  { name: "Red", desc: "Bold vintage Swatches with iconic red details.", inner: "#D71920", outer: "#E8606A", href: `${SITE}/collections/redused` },
-  { name: "Blue", desc: "Cool vintage Swatches with timeless blue tones.", inner: "#2B5EA7", outer: "#5B8CC7", href: `${SITE}/collections/blueused` },
-  { name: "Black", desc: "Clean vintage Swatches with bold black details.", inner: "#141414", outer: "#4A4A4A", href: `${SITE}/collections/blackused` },
-  { name: "White", desc: "Minimal vintage Swatches with soft white tones.", inner: "#FFFFFF", outer: "#FFFFFF", href: `${SITE}/collections/whiteused` },
-  { name: "Green", desc: "Playful vintage Swatches with fresh green details.", inner: "#1E8A3C", outer: "#3FAE5C", href: `${SITE}/collections/greenused` },
-  { name: "Pink", desc: "Cool classic tones for timeless collectors.", inner: "#F5B8C8", outer: "#F9CDD8", href: `${SITE}/collections/pinkused` },
+  { name: "Red", desc: "Bold vintage Swatches with iconic red details.", inner: "#D71920", outer: "#E8606A", href: `/collections/redused` },
+  { name: "Blue", desc: "Cool vintage Swatches with timeless blue tones.", inner: "#2B5EA7", outer: "#5B8CC7", href: `/collections/blueused` },
+  { name: "Black", desc: "Clean vintage Swatches with bold black details.", inner: "#141414", outer: "#4A4A4A", href: `/collections/blackused` },
+  { name: "White", desc: "Minimal vintage Swatches with soft white tones.", inner: "#FFFFFF", outer: "#FFFFFF", href: `/collections/whiteused` },
+  { name: "Green", desc: "Playful vintage Swatches with fresh green details.", inner: "#1E8A3C", outer: "#3FAE5C", href: `/collections/greenused` },
+  { name: "Pink", desc: "Cool classic tones for timeless collectors.", inner: "#F5B8C8", outer: "#F9CDD8", href: `/collections/pinkused` },
 ];
 
 /* ------------------------------ Beyond cards ------------------------------ */
@@ -374,7 +375,7 @@ export const BEYOND_CARDS: BeyondCard[] = [
     sub: "Explore original Swatch watches in new, unworn condition.",
     btn: "EXPLORE NEW IN BOX",
     img: `${CDN}content_23_fc9e4f89-946d-4194-9af7-a32f675186f9.png?v=1784457407&width=1000`,
-    href: `${SITE}/`,
+    href: `/collections/new`,
     primary: false,
     tall: false,
   },
@@ -383,7 +384,7 @@ export const BEYOND_CARDS: BeyondCard[] = [
     sub: "",
     btn: "EXPLORE COLLECTION",
     img: `${CDN}5e11e52c-28ab-4b79-97d3-06900071.png?v=1784110171&width=1000`,
-    href: `${SITE}/collections/swatch-watch-accessories`,
+    href: `/collections/accessories`,
     primary: true,
     tall: true,
   },
@@ -392,7 +393,7 @@ export const BEYOND_CARDS: BeyondCard[] = [
     sub: "Simple care tips to keep your Swatch looking its best.",
     btn: "CARE GUIDE",
     img: `${CDN}content_26_7c53baa4-316c-478d-a417-3880099758d3.png?v=1784632716&width=1000`,
-    href: `${SITE}/pages/swatch-care`,
+    href: `/swatch-care`,
     primary: false,
     tall: false,
   },
@@ -475,5 +476,158 @@ export const TRUST_POINTS: IconPoint[] = [
     icon: "card",
     title: "Secure Checkout",
     text: "Your Information is Protected with 256-Bit SSL Encryption",
+  },
+];
+
+/* ------------------------------ Local collections ------------------------------ */
+
+export interface CollectionMeta {
+  title: string;
+  eyebrow: string;
+  desc: string;
+}
+
+const COLOR_WORDS: Record<string, string> = {
+  redused: "red",
+  blueused: "blue",
+  blackused: "black",
+  whiteused: "white",
+  greenused: "green",
+  orangeused: "orange",
+  yellowused: "yellow",
+  pinkused: "pink",
+};
+
+function fillTo(list: Product[], min: number): Product[] {
+  if (list.length >= min) return list;
+  const seen = new Set(list.map((p) => p.id));
+  return [...list, ...ALL_PRODUCTS.filter((p) => !seen.has(p.id))].slice(0, Math.max(min, list.length));
+}
+
+export function collectionMeta(slug: string): CollectionMeta | null {
+  const mood = MOODS.find((m) => m.title.toLowerCase() === slug);
+  if (mood) {
+    const label = mood.title.charAt(0) + mood.title.slice(1).toLowerCase();
+    return { title: `${label} Swatches`, eyebrow: "USED SWATCH COLLECTION", desc: mood.body };
+  }
+  const color = COLOR_CARDS.find((c) => `${c.name.toLowerCase()}used` === slug);
+  if (color) {
+    return { title: `${color.name} Swatches`, eyebrow: "BROWSE BY COLOR", desc: color.desc };
+  }
+  if (slug === "used-swatch" || slug === "menused") {
+    return {
+      title: "Used Swatch Watches",
+      eyebrow: "PRE-OWNED & VINTAGE",
+      desc: "Discover authentic used Swatch watches selected for collectors and enthusiasts. Every piece is inspected and prepared to help you find the right vintage style.",
+    };
+  }
+  if (slug === "new") {
+    return {
+      title: "New in Box Swatches",
+      eyebrow: "BEYOND PRE-LOVED",
+      desc: "Explore original Swatch watches in new, unworn condition — the newest arrivals and recent production years from our archive.",
+    };
+  }
+  if (slug === "accessories") {
+    return {
+      title: "Complete Your Swatch",
+      eyebrow: "STRAPS & ACCESSORIES",
+      desc: "Replacement straps, accessories and practical care — everything you need to complete, maintain and enjoy your collection.",
+    };
+  }
+  if (slug.startsWith("year-")) {
+    const y = slug.replace("year-", "");
+    return {
+      title: `Swatch Watches from ${y}`,
+      eyebrow: "SWATCH FINDER",
+      desc: `Browse the watches released in ${y} from our vintage archive.`,
+    };
+  }
+  return null;
+}
+
+export function productsForCollection(slug: string): Product[] {
+  if (slug === "used-swatch" || slug === "menused") return ALL_PRODUCTS;
+
+  if (slug.startsWith("year-")) {
+    const y = Number(slug.replace("year-", ""));
+    return Number.isFinite(y) ? (PRODUCTS_BY_YEAR[y] ?? []) : [];
+  }
+
+  if (slug === "new") {
+    const recentYears = [2021, 2019, 2018, 2017, 2016, 2015, 2014, 2013];
+    const list = recentYears.flatMap((y) => PRODUCTS_BY_YEAR[y] ?? []);
+    return fillTo(list, 8);
+  }
+
+  const colorWord = COLOR_WORDS[slug];
+  if (colorWord) {
+    const list = ALL_PRODUCTS.filter((p) => p.title.toLowerCase().includes(colorWord));
+    return fillTo(list, 8);
+  }
+
+  const byMoodKeywords: Record<string, RegExp> = {
+    classic: /classic|gentleman|grey|pop looking|poplooking/i,
+    bold: /confident|black sheep|destruction|explosion|graffiti|jungle|sir swatch/i,
+    funky: /pop|rainbow|color|melanie|betulla/i,
+    sporty: /scuba|chrono|sport|stopwatch|rollerball/i,
+  };
+  const pattern = byMoodKeywords[slug];
+  if (pattern) {
+    return fillTo(ALL_PRODUCTS.filter((p) => pattern.test(p.title)), 12);
+  }
+
+  return ALL_PRODUCTS;
+}
+
+export function searchProducts(query: string): Product[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return ALL_PRODUCTS.filter((p) => p.title.toLowerCase().includes(q));
+}
+
+/* ------------------------------ Blog posts ------------------------------ */
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  body: string[];
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "how-to-care-for-a-vintage-swatch",
+    title: "How to Care for a Vintage Swatch",
+    date: "Collector Guides",
+    excerpt: "Simple care tips to keep your Swatch looking its best — cleaning, straps, batteries and storage.",
+    body: [
+      "A vintage Swatch is built to be worn, but a little care keeps both the case and strap looking their best for decades. Start with the basics: wipe the case with a soft, dry microfibre cloth after wearing, and use a slightly damp cloth for stubborn marks. Avoid harsh chemicals, which can dull printed dials and graphics.",
+      "Straps take the most wear. Rinse silicone and fabric straps with lukewarm water and mild soap, then air-dry before fitting them back. Leather straps should be kept away from water entirely and conditioned occasionally with a suitable leather balm.",
+      "Every watch we ship is tested with a new battery. If your Swatch stops, replace the battery promptly — a depleted cell left in the case for months can leak and damage the movement. When you are not wearing your watch, store it in a dry place away from direct sunlight, ideally in its original box or a soft pouch.",
+    ],
+  },
+  {
+    slug: "collecting-vintage-swatches-by-year",
+    title: "Collecting Vintage Swatches by Year",
+    date: "Collector Guides",
+    excerpt: "Swatch released thousands of designs from 1983 onwards. Here's how collectors use production years to build a collection.",
+    body: [
+      "From 1983 onwards, Swatch released hundreds of new designs every year, turning the wristwatch into a collectible canvas. Many collectors organise their shelves by production year, chasing the graphics and colour palettes that defined a particular moment.",
+      "The earliest Gent models from the mid-1980s are prized for their clean, Swiss-made simplicity, while the 1990s brought Pop Swatches, Scuba models and bold Artist Specials. Later years mixed nostalgic reissues with New Gent designs in larger cases.",
+      "Our Swatch Finder lets you browse the archive exactly this way: pick a production year and see the watches released in that period. Whether you are completing a year-by-year shelf or simply looking for the watch you wore in 1993, the year is the fastest way to narrow the hunt.",
+    ],
+  },
+  {
+    slug: "pre-owned-swatches-what-to-check",
+    title: "Buying a Pre-Owned Swatch: What to Check",
+    date: "Collector Guides",
+    excerpt: "Authenticity, condition and battery health — the three things to verify before any vintage watch joins your collection.",
+    body: [
+      "Start with authenticity: genuine Swatch watches carry correct case markings, model codes and dial printing, and the caseback should match the model reference. Compare the reference on the caseback with the dial design before you buy.",
+      "Next, condition. Look for honest wear rather than damage — light strap marks are normal on a pre-loved watch, but cracked cases, cloudy crystals and missing hands are not. Ask for clear photos of the dial, caseback and strap fittings.",
+      "Finally, the movement. A healthy Swatch ticks steadily and the crown sets the time smoothly without grinding. Every pre-owned watch we list is inspected and tested with a new battery before it ships, so it arrives ready to wear.",
+    ],
   },
 ];

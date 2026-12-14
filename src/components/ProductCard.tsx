@@ -16,8 +16,8 @@ export default function ProductCard({ product, variant, wished, onToggleWish, on
         <a
           className="pc-media-link"
           href={product.href}
-          target="_blank"
-          rel="noreferrer"
+          
+          
           aria-label={`${product.title} — ${product.priceLabel}`}
         >
           <span className="product-card-media">
@@ -50,8 +50,8 @@ export default function ProductCard({ product, variant, wished, onToggleWish, on
       <a
         className="product-card-info"
         href={product.href}
-        target="_blank"
-        rel="noreferrer"
+        
+        
         aria-label={`${product.title} — ${product.priceLabel}`}
       >
         {variant === "finder" && <span className="product-badge-year">{product.year}</span>}

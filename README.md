@@ -28,7 +28,28 @@ npm run preview    # serve the production build
 
 Catalog data lives in `src/data.ts`, separate from UI components in `src/components/`.
 Product/lifestyle imagery is hotlinked from the original Shopify CDN for visual
-fidelity; links point to the real store. Prices are shown in BDT (Tk) as on the original.
+fidelity. Prices are shown in BDT (Tk) as on the original.
+
+## Local navigation (fully self-contained)
+
+All internal navigation stays on this site — no link sends visitors to the
+original store. Routes are handled by a small History-API router
+(`src/router.ts`) with an SPA rewrite in `vercel.json`:
+
+- `/` — homepage (all 11 sections)
+- `/product/:id` — local product detail pages
+- `/collections/:slug` — used-swatch, classic/bold/funky/sporty, colour
+  collections (`redused`, `blueused`, …), `new`, `accessories`, `year-YYYY`
+- `/search?q=…` — search results page (header search filters locally too)
+- `/swatch-finder?year=YYYY` — standalone year finder
+- `/cart`, `/checkout` — local cart and **demonstration** checkout (no payment
+  is taken and no order is sent; clearly labelled in the UI)
+- `/account`, `/contact`, `/swatch-care`, `/blogs`, `/blogs/:slug`,
+  `/policies/:slug` — local account/contact/care/blog/policy pages
+
+The only external links are intentional: Facebook, Instagram, Etsy
+("Reviews from Etsy"), the "Follow on shop" pill, and the public
+`mailto:contact@swatchvintage.nl` address.
 
 ## Deploy (GitHub + live URL)
 

@@ -10,8 +10,27 @@ import JustArrived from "./components/JustArrived";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 import Drawer, { type DrawerTab } from "./components/Drawer";
+import ProductPage from "./pages/ProductPage";
+import CollectionPage from "./pages/CollectionPage";
+import SearchPage from "./pages/SearchPage";
+import { CartPage, CheckoutPage } from "./pages/CartCheckout";
+import {
+  AccountPage,
+  BlogPostPage,
+  BlogsPage,
+  CarePage,
+  ContactPage,
+  NotFoundContent,
+  PolicyPage,
+} from "./pages/StaticPages";
 import { ArrowUpIcon, ChatIcon } from "./components/icons";
-import { SITE } from "./data";
+import {
+  NAVIGATE_EVENT,
+  currentPath,
+  parseRoute,
+  routeTitle,
+  type Route,
+} from "./router";
 
 export default function App() {
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -19,11 +38,51 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<DrawerTab>("cart");
   const [showTop, setShowTop] = useState(false);
+  const [route, setRoute] = useState<Route>(() => parseRoute(currentPath()));
 
   const cartCount = useMemo(
     () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
     [cart],
   );
+
+  /* ---- routing: respond to navigateTo() and browser back/forward ---- */
+  useEffect(() => {
+    function applyRoute(): void {
+      const next = parseRoute(currentPath());
+      setRoute(next);
+      setDrawerOpen(false);
+      document.title = routeTitle(next);
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+    window.addEventListener(NAVIGATE_EVENT, applyRoute);
+    window.addEventListener("popstate", applyRoute);
+    document.title = routeTitle(parseRoute(currentPath()));
+    return () => {
+      window.removeEventListener(NAVIGATE_EVENT, applyRoute);
+      window.removeEventListener("popstate", applyRoute);
+    };
+  }, []);
+
+  /* ---- intercept internal anchor clicks -> SPA navigation ---- */
+  useEffect(() => {
+    function onClick(e: MouseEvent): void {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const target = e.target as Element | null;
+      const anchor = target?.closest?.("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || !href.startsWith("/") || href.startsWith("//")) return;
+      e.preventDefault();
+      if (href === currentPath()) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      window.history.pushState({}, "", href);
+      window.dispatchEvent(new Event(NAVIGATE_EVENT));
+    }
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   useEffect(() => {
     function onScroll(): void {
@@ -48,8 +107,8 @@ export default function App() {
     setWishlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }, []);
 
-  const addToCart = useCallback((id: string) => {
-    setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  const addToCart = useCallback((id: string, qty = 1) => {
+    setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + qty }));
     setDrawerTab("cart");
     setDrawerOpen(true);
   }, []);
@@ -71,6 +130,62 @@ export default function App() {
     });
   }, []);
 
+  const clearCart = useCallback(() => setCart({}), []);
+
+  const shop = { wishlist, onToggleWish: toggleWish, onAddToCart: addToCart };
+
+  function renderMain() {
+    switch (route.name) {
+      case "home":
+        return (
+          <>
+            <Hero />
+            <Mood />
+            <ColorDiscover />
+            <YearFinder {...shop} />
+            <Beyond />
+            <StoryPoints />
+            <JustArrived {...shop} />
+            <Testimonials />
+            <TrustBar />
+          </>
+        );
+      case "product":
+        return <ProductPage id={route.id} {...shop} />;
+      case "collection":
+        return <CollectionPage slug={route.slug} {...shop} />;
+      case "search":
+        return <SearchPage key={route.query} query={route.query} {...shop} />;
+      case "finder":
+        return <YearFinder key={route.year ?? "default"} initialYear={route.year} {...shop} />;
+      case "cart":
+        return <CartPage cart={cart} onSetQty={setQty} onRemoveFromCart={removeFromCart} />;
+      case "checkout":
+        return (
+          <CheckoutPage
+            cart={cart}
+            onSetQty={setQty}
+            onRemoveFromCart={removeFromCart}
+            onClearCart={clearCart}
+          />
+        );
+      case "contact":
+        return <ContactPage />;
+      case "account":
+        return <AccountPage mode={route.mode} />;
+      case "care":
+        return <CarePage />;
+      case "blogs":
+        return <BlogsPage />;
+      case "blog":
+        return <BlogPostPage slug={route.slug} />;
+      case "policy":
+        return <PolicyPage slug={route.slug} />;
+      case "notfound":
+        return <NotFoundContent path={route.path} />;
+    }
+  }
+
   return (
     <div className="page">
       <Header
@@ -79,17 +194,7 @@ export default function App() {
         onOpenCart={openCart}
         onOpenWishlist={openWishlist}
       />
-      <main>
-        <Hero />
-        <Mood />
-        <ColorDiscover />
-        <YearFinder wishlist={wishlist} onToggleWish={toggleWish} onAddToCart={addToCart} />
-        <Beyond />
-        <StoryPoints />
-        <JustArrived wishlist={wishlist} onToggleWish={toggleWish} onAddToCart={addToCart} />
-        <Testimonials />
-        <TrustBar />
-      </main>
+      <main>{renderMain()}</main>
       <Footer />
 
       <Drawer
@@ -105,13 +210,7 @@ export default function App() {
         onAddToCart={addToCart}
       />
 
-      <a
-        className="chat-bubble"
-        href={`${SITE}/pages/contact`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat with SwatchVintage support"
-      >
+      <a className="chat-bubble" href="/contact" aria-label="Chat with SwatchVintage support — opens contact page">
         <ChatIcon width={17} height={17} /> Chat
       </a>
       {showTop && (

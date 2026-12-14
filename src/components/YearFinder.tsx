@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PRODUCTS_BY_YEAR, SITE, YEARS } from "../data";
+import { PRODUCTS_BY_YEAR, YEARS } from "../data";
 import ProductCard from "./ProductCard";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 
@@ -7,10 +7,15 @@ interface YearFinderProps {
   wishlist: string[];
   onToggleWish: (id: string) => void;
   onAddToCart: (id: string) => void;
+  initialYear?: number | null;
 }
 
-export default function YearFinder({ wishlist, onToggleWish, onAddToCart }: YearFinderProps) {
-  const [year, setYear] = useState<number>(2016);
+export default function YearFinder({ wishlist, onToggleWish, onAddToCart, initialYear }: YearFinderProps) {
+  const [year, setYear] = useState<number>(() =>
+    initialYear !== null && initialYear !== undefined && YEARS.some((y) => y.year === initialYear)
+      ? initialYear
+      : 2016,
+  );
   const stripRef = useRef<HTMLDivElement>(null);
   const activePillRef = useRef<HTMLButtonElement>(null);
 
@@ -48,9 +53,7 @@ export default function YearFinder({ wishlist, onToggleWish, onAddToCart }: Year
             </div>
             <a
               className="btn-black-pill"
-              href={`${SITE}/pages/swatch-by-the-year?year=${year}`}
-              target="_blank"
-              rel="noreferrer"
+              href={`/collections/year-${year}`}
             >
               VIEW ALL {year} WATCHES
             </a>

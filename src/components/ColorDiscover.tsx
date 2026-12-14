@@ -1,4 +1,4 @@
-import { COLOR_CARDS, SITE } from "../data";
+import { COLOR_CARDS } from "../data";
 import { ClockDashedIcon } from "./icons";
 
 export default function ColorDiscover() {
@@ -11,7 +11,7 @@ export default function ColorDiscover() {
         </div>
         <div className="color-grid">
           {COLOR_CARDS.map((c) => (
-            <a key={c.name} href={c.href} target="_blank" rel="noreferrer" className="color-card">
+            <a key={c.name} href={c.href}  className="color-card">
               <span
                 className="color-circle"
                 style={{ background: `radial-gradient(circle at 50% 50%, ${c.inner} 0 60%, ${c.outer} 61% 100%)` }}
@@ -21,7 +21,7 @@ export default function ColorDiscover() {
               <p>{c.desc}</p>
             </a>
           ))}
-          <a href={`${SITE}/collections/used-swatch`} target="_blank" rel="noreferrer" className="color-card color-card-all">
+          <a href={`/collections/used-swatch`}  className="color-card color-card-all">
             <span className="color-all-eyebrow">ALL COLORS</span>
             <span className="color-clock" aria-hidden="true">
               <ClockDashedIcon width={110} height={110} />

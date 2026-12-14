@@ -3,12 +3,12 @@ import { LOGO_URL, SITE } from "../data";
 import { ArrowRightIcon, CheckIcon, FacebookIcon, InstagramIcon, MailIcon } from "./icons";
 
 const INFO_LINKS = [
-  { label: "Privacy Policy", href: `${SITE}/policies/privacy-policy` },
-  { label: "Shipping Policy", href: `${SITE}/policies/shipping-policy` },
-  { label: "Refund Policy", href: `${SITE}/policies/refund-policy` },
-  { label: "Terms of Service", href: `${SITE}/policies/terms-of-service` },
-  { label: "Contact Information", href: `${SITE}/pages/contact` },
-  { label: "Order Support Center", href: `${SITE}/pages/order-support-center` },
+  { label: "Privacy Policy", href: `/policies/privacy-policy` },
+  { label: "Shipping Policy", href: `/policies/shipping-policy` },
+  { label: "Refund Policy", href: `/policies/refund-policy` },
+  { label: "Terms of Service", href: `/policies/terms-of-service` },
+  { label: "Contact Information", href: `/contact` },
+  { label: "Order Support Center", href: `/policies/order-support-center` },
 ];
 
 const PAYMENTS = ["VISA", "Mastercard", "AMEX", "PayPal", "Apple Pay", "Google Pay", "Shop Pay", "Klarna"];
@@ -27,7 +27,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-top">
-          <a href={SITE} target="_blank" rel="noreferrer" aria-label="SwatchVintage home" className="footer-logo">
+          <a href="/" aria-label="SwatchVintage home" className="footer-logo">
             <img src={LOGO_URL} alt="SwatchVintage" loading="lazy" />
           </a>
           <p className="footer-tagline">
@@ -61,7 +61,7 @@ export default function Footer() {
             <ul>
               {INFO_LINKS.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+                  <a href={l.href}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -114,7 +114,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p>©SwatchVintageNL {new Date().getFullYear()}</p>
-          <span className="follow-shop">♡ Follow on shop</span>
+          <a className="follow-shop" href={SITE} target="_blank" rel="noopener noreferrer" aria-label="Follow SwatchVintage on Shop (opens external site)">♡ Follow on shop</a>
           <div className="payment-strip" aria-label="Accepted payments and socials">
             <span className="pay-social"><FacebookIcon width={13} height={13} /></span>
             <span className="pay-social"><InstagramIcon width={13} height={13} /></span>

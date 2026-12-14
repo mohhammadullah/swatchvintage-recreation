@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ALL_PRODUCTS, type Product } from "../data";
+import { navigateTo } from "../router";
 import { SearchIcon } from "./icons";
 
 interface SearchBoxProps {
@@ -29,9 +30,11 @@ export default function SearchBox({ id, className = "" }: SearchBoxProps) {
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  function openFirst(): void {
-    const first = results[0];
-    if (first) window.open(first.href, "_blank", "noopener,noreferrer");
+  function submitSearch(): void {
+    const q = query.trim();
+    if (!q) return;
+    setOpen(false);
+    navigateTo(`/search?q=${encodeURIComponent(q)}`);
   }
 
   return (
@@ -40,7 +43,7 @@ export default function SearchBox({ id, className = "" }: SearchBoxProps) {
         role="search"
         onSubmit={(e) => {
           e.preventDefault();
-          openFirst();
+          submitSearch();
         }}
       >
         <label className="sr-only" htmlFor={id ?? inputId}>
@@ -72,8 +75,6 @@ export default function SearchBox({ id, className = "" }: SearchBoxProps) {
               <a
                 key={p.id}
                 href={p.href}
-                target="_blank"
-                rel="noreferrer"
                 onClick={() => setOpen(false)}
                 className="searchbox-result"
               >

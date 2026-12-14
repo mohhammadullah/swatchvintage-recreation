@@ -1,4 +1,4 @@
-import { REVIEWS, SITE } from "../data";
+import { REVIEWS } from "../data";
 import { StarIcon } from "./icons";
 
 export default function Testimonials() {
@@ -12,7 +12,7 @@ export default function Testimonials() {
           Discover why collectors around the world trust SwatchVintage for rare nostalgic pieces
           and authentic vintage Swatches.
         </p>
-        <a className="etsy-link" href={`${SITE}/`} target="_blank" rel="noreferrer">
+        <a className="etsy-link" href="https://www.etsy.com" target="_blank" rel="noopener noreferrer">
           REVIEWS FROM ETSY
         </a>
       </div>

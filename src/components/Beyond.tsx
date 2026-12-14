@@ -20,8 +20,8 @@ export default function Beyond() {
             <a
               key={c.title}
               href={c.href}
-              target="_blank"
-              rel="noreferrer"
+              
+              
               className={`beyond-card${c.tall ? " beyond-card-tall" : ""}`}
               aria-label={`${c.title} — ${c.btn}`}
             >
